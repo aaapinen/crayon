@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crayon · photos into hand-drawn crayon</title>
+<meta name="description" content="Photo in, hand-drawn wax crayon out. On a transparent background, so it drops onto any page, card or slide.">
+<link rel="icon" href="img/portrait.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+<style>
+:root{--bg:oklch(0.985 0.002 75);--ink:oklch(0.2 0.006 75);--muted:oklch(0.55 0.006 75);--line:oklch(0.91 0.004 75);--surface:oklch(0.965 0.003 75)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;max-width:608px;margin:0 auto;padding:96px 24px 120px;display:flex;flex-direction:column;gap:56px}
+a{color:inherit;text-decoration:none}
+header{display:flex;flex-direction:column;gap:32px}
+.top{display:flex;align-items:center;gap:16px}
+.top img{width:72px;height:72px;display:block}
+.top .who{flex:1;display:flex;flex-direction:column;gap:2px}
+.top .name{font-size:16px;line-height:22px;font-weight:500}
+.top .role{color:var(--muted)}
+.icon{display:grid;place-items:center;width:40px;height:40px;margin-right:-10px;border-radius:8px;color:var(--ink);transition:background-color .15s ease}
+.icon:hover{background:var(--surface)}
+.icon:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.intro{font-size:18px;line-height:28px;text-wrap:pretty}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font-size:14px;line-height:20px;font-weight:400;color:var(--muted)}
+.rows{list-style:none;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows .desc{color:var(--muted)}
+.rows .wide{grid-column:2 / 4}
+.rows .meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px}
+.postcards{overflow:hidden;margin:-16px -24px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.track{display:flex;width:max-content;animation:drift 70s linear infinite}
+.track ul{display:flex;gap:24px;padding-right:24px;list-style:none}
+.track figure{width:128px;display:flex;flex-direction:column;gap:8px}
+.track img{width:128px;height:91px;object-fit:contain;display:block}
+figcaption{font-size:12px;line-height:16px;color:var(--muted)}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+pre{background:var(--surface);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:20px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.levels figure{display:flex;flex-direction:column;gap:8px}
+.levels img{width:100%;aspect-ratio:1000/709;object-fit:contain;display:block}
+footer{display:flex;gap:16px;color:var(--muted)}
+footer a:hover{color:var(--ink)}
+@media (max-width:560px){.rows li{grid-template-columns:1fr auto}.rows .desc{grid-column:1 / -1;grid-row:2}.rows .wide{grid-column:1 / -1}.levels{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <img src="img/portrait.png" alt="A portrait drawn by crayon" width="72" height="72">
+    <div class="who"><span class="name">Crayon</span><span class="role">Photos into hand-drawn crayon</span></div>
+    <a class="icon" href="https://github.com/aaapinen/crayon" aria-label="Crayon on GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M10 20.568c-3.429 1.157-6.286 0-8-3.568"/><path d="M10 22v-3.242c0-.598.184-1.118.48-1.588c.204-.322.064-.78-.303-.88C7.134 15.452 5 14.107 5 9.645c0-1.16.38-2.25 1.048-3.2c.166-.236.25-.354.27-.46c.02-.108-.015-.247-.085-.527c-.283-1.136-.264-2.343.16-3.43c0 0 .877-.287 2.874.96c.456.285.684.428.885.46s.469-.035 1.005-.169A9.5 9.5 0 0 1 13.5 3a9.6 9.6 0 0 1 2.343.28c.536.134.805.2 1.006.169c.2-.032.428-.175.884-.46c1.997-1.247 2.874-.96 2.874-.96c.424 1.087.443 2.294.16 3.43c-.07.28-.104.42-.084.526s.103.225.269.461c.668.95 1.048 2.04 1.048 3.2c0 4.462-2.134 5.807-5.177 6.643c-.367.101-.507.559-.303.88c.296.47.48.99.48 1.589V22"/></g></svg></a>
+  </div>
+  <p class="intro">Photo in, hand-drawn wax crayon out. On a transparent background, so it drops onto any page, card or slide.</p>
+</header>
+
+<section class="postcards" aria-label="City postcards drawn by crayon">
+  <div class="track">
+    <ul>
+      <li><figure><img src="img/mexico-city.png" alt="Mexico City in crayon"><figcaption>Mexico City</figcaption></figure></li>
+      <li><figure><img src="img/san-francisco.png" alt="San Francisco in crayon"><figcaption>San Francisco</figcaption></figure></li>
+      <li><figure><img src="img/singapore.png" alt="Singapore in crayon"><figcaption>Singapore</figcaption></figure></li>
+      <li><figure><img src="img/london.png" alt="London in crayon"><figcaption>London</figcaption></figure></li>
+      <li><figure><img src="img/oxford.png" alt="Oxford in crayon"><figcaption>Oxford</figcaption></figure></li>
+      <li><figure><img src="img/new-york.png" alt="New York in crayon"><figcaption>New York</figcaption></figure></li>
+      <li><figure><img src="img/helsinki.png" alt="Helsinki in crayon"><figcaption>Helsinki</figcaption></figure></li>
+    </ul>
+    <ul aria-hidden="true">
+      <li><figure><img src="img/mexico-city.png" alt=""><figcaption>Mexico City</figcaption></figure></li>
+      <li><figure><img src="img/san-francisco.png" alt=""><figcaption>San Francisco</figcaption></figure></li>
+      <li><figure><img src="img/singapore.png" alt=""><figcaption>Singapore</figcaption></figure></li>
+      <li><figure><img src="img/london.png" alt=""><figcaption>London</figcaption></figure></li>
+      <li><figure><img src="img/oxford.png" alt=""><figcaption>Oxford</figcaption></figure></li>
+      <li><figure><img src="img/new-york.png" alt=""><figcaption>New York</figcaption></figure></li>
+      <li><figure><img src="img/helsinki.png" alt=""><figcaption>Helsinki</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Run</h2>
+  <pre class="mono">uvx --from git+https://github.com/aaapinen/crayon \
+  crayon photo.jpg out --mode scene</pre>
+  <p class="desc" style="color:var(--muted)">Writes <span class="mono">out/photo-crayon.png</span>, a transparent PNG at 1000px on the long edge.</p>
+</section>
+
+<section>
+  <h2>Modes</h2>
+  <ul class="rows">
+    <li><span class="mono">--mode portrait</span><span class="desc">Cuts out the person, square crop, upright strokes on skin</span><span class="meta">sparse 0</span></li>
+    <li><span class="mono">--mode scene</span><span class="desc">The whole photo as a landscape postcard</span><span class="meta">sparse 1</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>How much paper shows</h2>
+  <div class="levels">
+    <figure><img src="img/san-francisco.png" alt="San Francisco at sparse 1"><figcaption>Sparse 1</figcaption></figure>
+    <figure><img src="img/sf-sparse2.png" alt="San Francisco at sparse 2"><figcaption>Sparse 2</figcaption></figure>
+    <figure><img src="img/sf-sparse3.png" alt="San Francisco at sparse 3"><figcaption>Sparse 3</figcaption></figure>
+    <figure><img src="img/sf-sparse4.png" alt="San Francisco at sparse 4"><figcaption>Sparse 4</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Options</h2>
+  <ul class="rows">
+    <li><span class="mono">--sparse 0-4</span><span class="desc">Paper between strokes, 0 is full coverage</span><span class="meta">decimals ok</span></li>
+    <li><span class="mono">--sparse all</span><span class="desc wide">Renders levels 1 to 4 side by side to pick from</span></li>
+    <li><span class="mono">--seed N</span><span class="desc wide">Same seed, same drawing. Change it for a different hand</span></li>
+    <li><span class="mono">--size PX</span><span class="desc">Long edge of the output</span><span class="meta">1000</span></li>
+    <li><span class="mono">--rect x0,y0,x1,y1</span><span class="desc wide">Subject box for portraits, as fractions of the photo</span></li>
+    <li><span class="mono">--preview</span><span class="desc wide">Also writes a copy on paper, for looking at it</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Checked on every render</h2>
+  <ul class="rows">
+    <li><span>Never cut off</span><span class="desc wide">Nothing is drawn near the image edge</span></li>
+    <li><span>Never sparse at the edge</span><span class="desc wide">The last band keeps most of the coverage of the middle</span></li>
+    <li><span>Never a background</span><span class="desc wide">Every pixel off the drawing is fully transparent</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>For agents</h2>
+  <ul class="rows">
+    <li><a class="mono" href="https://github.com/aaapinen/crayon/blob/main/skill/SKILL.md">skill/SKILL.md</a><span class="desc">An agent skill that wraps the tool</span><span class="meta">Claude Code</span></li>
+  </ul>
+</section>
+
+<footer>
+  <span>MIT license</span>
+  <a href="https://github.com/aaapinen/crayon">GitHub</a>
+</footer>
+</body>
+</html>

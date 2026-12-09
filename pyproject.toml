@@ -1,0 +1,19 @@
+[project]
+name = "crayon"
+version = "0.1.0"
+description = "Photo in, hand-drawn wax crayon out, on a transparent background."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9"]
+keywords = ["crayon", "illustration", "image", "avatar", "opencv"]
+
+[project.scripts]
+crayon = "crayon.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crayon"]
