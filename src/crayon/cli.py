@@ -59,13 +59,22 @@ def main(argv=None):
     PAPER = np.array((240, 245, 248), np.float32)  # BGR warm paper
     # ------------------------------------------------------------------------------
 
-    src = cv2.imread(a.input)
+    src = cv2.imread(a.input, cv2.IMREAD_UNCHANGED)
+    if src is None: sys.exit(f'cannot read {a.input}')
+    if src.dtype != np.uint8: src = (src / 257).astype(np.uint8)
+    if src.ndim == 2: src = cv2.cvtColor(src, cv2.COLOR_GRAY2BGR)
+    alpha = src[..., 3] if src.shape[2] == 4 else None   # a transparent PNG: only its opaque shape is drawn
+    src = src[..., :3]
     ih, iw = src.shape[:2]
     k = WORK[a.mode] / max(ih, iw)
     img0 = cv2.resize(src, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
     ph, pw = img0.shape[:2]
 
-    if a.mode == 'portrait':
+    shaped = alpha is not None and alpha.min() < 128
+    if shaped:   # the input already says what to draw: use its shape, skip the cutout
+        m0 = (cv2.resize(alpha, (pw, ph), interpolation=cv2.INTER_AREA) / 255.0).astype(np.float32)
+        m0 = cv2.GaussianBlur(m0, (0, 0), 3*pw/800)
+    elif a.mode == 'portrait':
         x0, y0, x1, y1 = [float(v) for v in a.rect.split(',')]
         mask = np.zeros((ph, pw), np.uint8)
         bg, fg = np.zeros((1, 65)), np.zeros((1, 65))
@@ -92,6 +101,7 @@ def main(argv=None):
     top = (yy-pad) / (EDGE_SIDE*ph)
     bottom = (pad+ph-yy) / (EDGE_BOTTOM*ph)
     P = np.clip(np.minimum.reduce([side, top if a.mode == 'scene' else np.ones_like(top)*9, bottom]) + low*EDGE_NOISE, 0, 1)
+    if shaped: P = np.clip(1 + low*EDGE_NOISE, 0, 1)   # its own outline is the edge: dense right up to it, no rectangle fade
     P = P * (m > 0.5)
 
     # colour reference: smoothed, a bit more saturated, reduced to a crayon box

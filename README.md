@@ -34,6 +34,8 @@ Writes `out/photo-crayon.png`, a transparent PNG at 1000px on the long edge.
 | `--size PX` | Long edge of the output. Default 1000. |
 | `--preview` | Also writes `NAME-preview.png` on paper, for looking at it. |
 
+A PNG with transparency is drawn in its own shape: only the opaque part gets crayon, and its outline is the edge of the drawing.
+
 Use a different folder for output than for input, or a render can overwrite its own photo.
 
 ## Three rules, checked on every render
