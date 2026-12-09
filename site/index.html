@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <style>
-:root{--bg:oklch(0.985 0.002 75);--ink:#545250;--muted:#706e6c;--line:oklch(0.91 0.004 75);--surface:oklch(0.965 0.003 75)}
+:root{--bg:oklch(0.985 0.002 75);--emphasis:#3a3836;--ink:#545250;--muted:#706e6c;--line:oklch(0.91 0.004 75);--surface:oklch(0.965 0.003 75)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;max-width:608px;margin:0 auto;padding:96px 24px 120px;display:flex;flex-direction:column;gap:56px}
 a{color:inherit;text-decoration:none}
@@ -21,7 +21,7 @@ header{display:flex;flex-direction:column;gap:32px}
 .top{display:flex;align-items:center;gap:16px}
 .top img{width:72px;height:72px;display:block}
 .top .who{flex:1;display:flex;flex-direction:column;gap:2px}
-.top .name{font-size:16px;line-height:22px;font-weight:500}
+.top .name{font-size:16px;line-height:22px;font-weight:500;color:var(--emphasis)}
 .top .role{color:var(--muted)}
 .icon{display:grid;place-items:center;width:40px;height:40px;margin-right:-10px;border-radius:8px;color:var(--ink);transition:background-color .15s ease}
 .icon:hover{background:var(--surface)}
@@ -32,7 +32,7 @@ header{display:flex;flex-direction:column;gap:32px}
 @media (prefers-reduced-motion:no-preference){.gh .tail{animation:gh-idle 3200ms cubic-bezier(.45,0,.55,1) infinite}.icon:hover .gh .tail,.icon:focus-visible .gh .tail{animation:gh-tail 1100ms cubic-bezier(.45,0,.55,1) infinite}}
 @keyframes gh-tail{0%,100%{rotate:0deg}25%{rotate:14deg}55%{rotate:-12deg}80%{rotate:6deg}}
 @keyframes gh-idle{0%,35%,100%{rotate:0deg}9%{rotate:14deg}19%{rotate:-12deg}28%{rotate:6deg}}
-.intro{font-size:18px;line-height:28px;text-wrap:pretty}
+.intro{font-size:18px;line-height:28px;color:var(--emphasis);text-wrap:pretty}
 .postcards{--fade:48px;overflow:hidden;margin-top:-16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
 .track{display:flex;width:max-content;animation:drift 70s linear infinite}
 .track ul{display:flex;gap:24px;padding-right:24px;list-style:none}
