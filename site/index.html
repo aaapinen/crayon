@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <style>
 :root{--bg:oklch(0.985 0.002 75);--ink:oklch(0.2 0.006 75);--muted:oklch(0.55 0.006 75);--line:oklch(0.91 0.004 75);--surface:oklch(0.965 0.003 75)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,19 +33,17 @@ header{display:flex;flex-direction:column;gap:32px}
 @keyframes gh-tail{0%,100%{rotate:0deg}25%{rotate:14deg}55%{rotate:-12deg}80%{rotate:6deg}}
 @keyframes gh-idle{0%,35%,100%{rotate:0deg}9%{rotate:14deg}19%{rotate:-12deg}28%{rotate:6deg}}
 .intro{font-size:18px;line-height:28px;text-wrap:pretty}
-.postcards{overflow:hidden;margin:-16px -24px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.postcards{--fade:24px;overflow:hidden;margin:-16px calc(-1*var(--fade)) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+@media (min-width:720px){.postcards{--fade:64px}}
 .track{display:flex;width:max-content;animation:drift 70s linear infinite}
 .track ul{display:flex;gap:24px;padding-right:24px;list-style:none}
 .track figure{display:flex;flex-direction:column;gap:8px}
 .track img{width:auto;height:112px;display:block}
 figcaption{font-size:12px;line-height:16px;color:var(--muted)}
-.run{display:flex;flex-direction:column;gap:12px}
-.run h2{font-size:14px;line-height:20px;font-weight:500}
-.cmd{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.cmd pre{margin:0;padding:16px 56px 16px 16px;font:13px/22px 'Geist Mono',ui-monospace,monospace;overflow-x:auto;color:var(--ink)}
-.cmd pre span{color:var(--muted);user-select:none}
-.copy{position:absolute;top:8px;right:8px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;transition:background-color .15s ease,color .15s ease}
-@media (hover:hover){.copy:hover{background:var(--line);color:var(--ink)}}
+.cmd{position:relative;background:var(--surface);border-radius:12px}
+.cmd pre{margin:0;padding:16px 56px 16px 16px;font:inherit;overflow-x:auto;color:var(--ink)}
+.cmd code{font:inherit}
+.copy{position:absolute;top:8px;right:8px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
 .copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .swap{display:inline-grid}
 .swap svg{grid-area:1/1;width:18px;height:18px;transition-property:opacity,filter,scale;transition-duration:300ms;transition-timing-function:cubic-bezier(.2,0,0,1)}
@@ -53,8 +51,6 @@ figcaption{font-size:12px;line-height:16px;color:var(--muted)}
 .copy[data-copied] .swap .idle{opacity:0;scale:.25;filter:blur(2px)}
 .copy[data-copied] .swap .done{opacity:1;scale:1;filter:blur(0)}
 @media (prefers-reduced-motion:reduce){.swap svg{transition:none}}
-.note{font-size:13px;line-height:20px;color:var(--muted)}
-.note code{font:12px/20px 'Geist Mono',ui-monospace,monospace;color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes drift{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
@@ -92,11 +88,10 @@ figcaption{font-size:12px;line-height:16px;color:var(--muted)}
     </ul>
   </div>
 </section>
-<section class="run" aria-labelledby="run-title">
-  <h2 id="run-title">Run it</h2>
+<section class="run" aria-label="Run it">
   <div class="cmd">
-    <pre><code><span>$ </span>uvx --from git+https://github.com/aaapinen/crayon \
-    crayon photo.jpg out --mode scene</code></pre>
+    <pre><code>uvx --from git+https://github.com/aaapinen/crayon
+crayon photo.jpg out --mode scene</code></pre>
     <button class="copy" type="button" aria-label="Copy command">
       <span class="swap" aria-hidden="true">
         <svg class="idle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M7.5 14.5c0-3.3 0-4.95 1.025-5.975S11.2 7.5 14.5 7.5s4.95 0 5.975 1.025S21.5 11.2 21.5 14.5s0 4.95-1.025 5.975S17.8 21.5 14.5 21.5s-4.95 0-5.975-1.025S7.5 17.8 7.5 14.5"/><path d="M7.5 16.5c-1.396 0-2.095 0-2.656-.196a3.5 3.5 0 0 1-2.148-2.148C2.5 13.595 2.5 12.896 2.5 11.5v-2c0-3.3 0-4.95 1.025-5.975S6.2 2.5 9.5 2.5h2c1.396 0 2.095 0 2.656.196a3.5 3.5 0 0 1 2.148 2.148c.196.561.196 1.26.196 2.656"/></g></svg>
@@ -105,7 +100,6 @@ figcaption{font-size:12px;line-height:16px;color:var(--muted)}
     </button>
     <span class="sr" role="status"></span>
   </div>
-  <p class="note">Writes <code>out/photo-crayon.png</code>, a transparent PNG. Use <code>--mode portrait</code> for people.</p>
 </section>
 <script>
 const btn=document.querySelector('.copy'),status=document.querySelector('.cmd [role=status]');let t,n=0;
