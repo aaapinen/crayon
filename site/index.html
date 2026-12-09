@@ -27,7 +27,7 @@ header{display:flex;flex-direction:column;gap:32px}
 section{display:flex;flex-direction:column;gap:12px}
 h2{font-size:14px;line-height:20px;font-weight:400;color:var(--muted)}
 .rows{list-style:none;border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:168px 1fr auto;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
 .rows .desc{color:var(--muted)}
 .rows .wide{grid-column:2 / 4}
 .rows .meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
@@ -92,7 +92,7 @@ footer a:hover{color:var(--ink)}
 <section>
   <h2>Modes</h2>
   <ul class="rows">
-    <li><span class="mono">--mode portrait</span><span class="desc">Cuts out the person, square crop, upright strokes on skin</span><span class="meta">sparse 0</span></li>
+    <li><span class="mono">--mode portrait</span><span class="desc">Cuts out the person, square crop</span><span class="meta">sparse 0</span></li>
     <li><span class="mono">--mode scene</span><span class="desc">The whole photo as a landscape postcard</span><span class="meta">sparse 1</span></li>
   </ul>
 </section>
@@ -110,9 +110,9 @@ footer a:hover{color:var(--ink)}
 <section>
   <h2>Options</h2>
   <ul class="rows">
-    <li><span class="mono">--sparse 0-4</span><span class="desc">Paper between strokes, 0 is full coverage</span><span class="meta">decimals ok</span></li>
+    <li><span class="mono">--sparse 0-4</span><span class="desc">0 is full coverage, 4 is mostly lines</span><span class="meta">decimals ok</span></li>
     <li><span class="mono">--sparse all</span><span class="desc wide">Renders levels 1 to 4 side by side to pick from</span></li>
-    <li><span class="mono">--seed N</span><span class="desc wide">Same seed, same drawing. Change it for a different hand</span></li>
+    <li><span class="mono">--seed N</span><span class="desc wide">Same seed, same drawing. Change it for a new hand</span></li>
     <li><span class="mono">--size PX</span><span class="desc">Long edge of the output</span><span class="meta">1000</span></li>
     <li><span class="mono">--rect x0,y0,x1,y1</span><span class="desc wide">Subject box for portraits, as fractions of the photo</span></li>
     <li><span class="mono">--preview</span><span class="desc wide">Also writes a copy on paper, for looking at it</span></li>
@@ -123,7 +123,7 @@ footer a:hover{color:var(--ink)}
   <h2>Checked on every render</h2>
   <ul class="rows">
     <li><span>Never cut off</span><span class="desc wide">Nothing is drawn near the image edge</span></li>
-    <li><span>Never sparse at the edge</span><span class="desc wide">The last band keeps most of the coverage of the middle</span></li>
+    <li><span>Never sparse at the edge</span><span class="desc wide">The last band keeps the coverage of the middle</span></li>
     <li><span>Never a background</span><span class="desc wide">Every pixel off the drawing is fully transparent</span></li>
   </ul>
 </section>
