@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
 <style>
 :root{--bg:oklch(0.985 0.002 75);--ink:oklch(0.2 0.006 75);--muted:oklch(0.55 0.006 75);--line:oklch(0.91 0.004 75);--surface:oklch(0.965 0.003 75)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,6 +39,23 @@ header{display:flex;flex-direction:column;gap:32px}
 .track figure{display:flex;flex-direction:column;gap:8px}
 .track img{width:auto;height:112px;display:block}
 figcaption{font-size:12px;line-height:16px;color:var(--muted)}
+.run{display:flex;flex-direction:column;gap:12px}
+.run h2{font-size:14px;line-height:20px;font-weight:500}
+.cmd{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.cmd pre{margin:0;padding:16px 56px 16px 16px;font:13px/22px 'Geist Mono',ui-monospace,monospace;overflow-x:auto;color:var(--ink)}
+.cmd pre span{color:var(--muted);user-select:none}
+.copy{position:absolute;top:8px;right:8px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+@media (hover:hover){.copy:hover{background:var(--line);color:var(--ink)}}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.swap{display:inline-grid}
+.swap svg{grid-area:1/1;width:18px;height:18px;transition-property:opacity,filter,scale;transition-duration:300ms;transition-timing-function:cubic-bezier(.2,0,0,1)}
+.swap .done{opacity:0;scale:.25;filter:blur(2px)}
+.copy[data-copied] .swap .idle{opacity:0;scale:.25;filter:blur(2px)}
+.copy[data-copied] .swap .done{opacity:1;scale:1;filter:blur(0)}
+@media (prefers-reduced-motion:reduce){.swap svg{transition:none}}
+.note{font-size:13px;line-height:20px;color:var(--muted)}
+.note code{font:12px/20px 'Geist Mono',ui-monospace,monospace;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes drift{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
 </style>
@@ -50,7 +67,7 @@ figcaption{font-size:12px;line-height:16px;color:var(--muted)}
     <div class="who"><span class="name">Crayon</span><span class="role">Photos into hand-drawn crayon</span></div>
     <a class="icon" href="https://github.com/aaapinen/crayon" aria-label="Crayon on GitHub"><svg class="gh" viewBox="0 0 1024 1024" fill="none" aria-hidden="true"><defs><mask id="gh-body"><path d="M-2048 -2048H3072V3072H-2048ZM350.08 997.76C375.68 1002.24 385.28 986.88 385.28 973.44C385.28 961.28 384.64 920.96 384.64 878.08L387.2 806.4C391.68 773.12 405.12 750.72 419.84 737.92C305.92 725.12 186.88 680.96 186.88 485.12C186.88 429.44 206.72 383.36 239.36 347.52C234.24 334.72 216.32 282.24 244.48 211.84C244.48 211.84 287.36 198.4 385.28 264.32C426.24 252.8 469.76 247.04 513.28 247.04C556.8 247.04 600.32 252.8 641.28 264.32C739.2 197.76 782.08 211.84 782.08 211.84C810.24 282.24 792.32 334.72 787.2 347.52C819.84 383.36 839.68 428.8 839.68 485.12C839.68 681.6 720 725.12 606.08 737.92C624.64 753.92 640.64 784.64 640.64 832.64C640.64 901.12 640 956.16 640 973.44C640 986.88 649.6 1002.88 675.2 997.76L675.2 1030L350.08 1030Z" fill="#fff" fill-rule="evenodd"/></mask><mask id="gh-tail"><path class="tail" d="M-2048 -2048H3072V3072H-2048ZM384.64 878.08C256 901.76 222.72 846.72 212.48 817.92C206.72 803.2 181.76 757.76 160 745.6C142.08 736 116.48 712.32 159.36 711.68C199.68 711.04 228.48 748.8 238.08 764.16C284.16 841.6 357.76 819.84 387.2 806.4Z" fill="#fff" fill-rule="evenodd"/></mask></defs><g mask="url(#gh-body)"><circle cx="512" cy="512" r="512" fill="currentColor" mask="url(#gh-tail)"/></g></svg></a>
   </div>
-  <p class="intro">Photo in, hand-drawn wax crayon out. On a transparent background, so it drops onto any page, card or slide.</p>
+  <p class="intro">Turn any photo into a wax crayon drawing, stroke by stroke. The background stays transparent, so it sits on any page, card or slide as if it was drawn there.</p>
 </header>
 
 <section class="postcards" aria-label="City postcards drawn by crayon">
@@ -75,5 +92,27 @@ figcaption{font-size:12px;line-height:16px;color:var(--muted)}
     </ul>
   </div>
 </section>
+<section class="run" aria-labelledby="run-title">
+  <h2 id="run-title">Run it</h2>
+  <div class="cmd">
+    <pre><code><span>$ </span>uvx --from git+https://github.com/aaapinen/crayon \
+    crayon photo.jpg out --mode scene</code></pre>
+    <button class="copy" type="button" aria-label="Copy command">
+      <span class="swap" aria-hidden="true">
+        <svg class="idle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M7.5 14.5c0-3.3 0-4.95 1.025-5.975S11.2 7.5 14.5 7.5s4.95 0 5.975 1.025S21.5 11.2 21.5 14.5s0 4.95-1.025 5.975S17.8 21.5 14.5 21.5s-4.95 0-5.975-1.025S7.5 17.8 7.5 14.5"/><path d="M7.5 16.5c-1.396 0-2.095 0-2.656-.196a3.5 3.5 0 0 1-2.148-2.148C2.5 13.595 2.5 12.896 2.5 11.5v-2c0-3.3 0-4.95 1.025-5.975S6.2 2.5 9.5 2.5h2c1.396 0 2.095 0 2.656.196a3.5 3.5 0 0 1 2.148 2.148c.196.561.196 1.26.196 2.656"/></g></svg>
+        <svg class="done" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" fill="#5ddcad" stroke="#5ddcad"/><path d="M8 12.5L10.5 15L16 9" stroke="#fff"/></svg>
+      </span>
+    </button>
+    <span class="sr" role="status"></span>
+  </div>
+  <p class="note">Writes <code>out/photo-crayon.png</code>, a transparent PNG. Use <code>--mode portrait</code> for people.</p>
+</section>
+<script>
+const btn=document.querySelector('.copy'),status=document.querySelector('.cmd [role=status]');let t,n=0;
+btn.addEventListener('click',async()=>{const c=++n;clearTimeout(t);btn.removeAttribute('data-copied');
+  try{await navigator.clipboard.writeText('uvx --from git+https://github.com/aaapinen/crayon crayon photo.jpg out --mode scene');if(c!==n)return;
+    btn.setAttribute('data-copied','');status.textContent='Command copied.';t=setTimeout(()=>{btn.removeAttribute('data-copied');status.textContent=''},2000)}
+  catch{status.textContent='Copy failed. Try again.'}});
+</script>
 </body>
 </html>
