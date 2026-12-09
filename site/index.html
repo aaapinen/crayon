@@ -26,6 +26,11 @@ header{display:flex;flex-direction:column;gap:32px}
 .icon{display:grid;place-items:center;width:40px;height:40px;margin-right:-10px;border-radius:8px;color:var(--ink);transition:background-color .15s ease}
 .icon:hover{background:var(--surface)}
 .icon:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* GitHub mark from Silt: the tail sways while the link is hovered */
+.gh{width:22px;height:22px;display:block}
+.gh .tail{transform-box:view-box;transform-origin:386px 842px}
+@media (prefers-reduced-motion:no-preference){.icon:hover .gh .tail,.icon:focus-visible .gh .tail{animation:gh-tail 1100ms cubic-bezier(.45,0,.55,1) infinite}}
+@keyframes gh-tail{0%,100%{rotate:0deg}25%{rotate:14deg}55%{rotate:-12deg}80%{rotate:6deg}}
 .intro{font-size:18px;line-height:28px;text-wrap:pretty}
 .postcards{overflow:hidden;margin:-16px -24px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 .track{display:flex;width:max-content;animation:drift 70s linear infinite}
@@ -42,7 +47,7 @@ figcaption{font-size:12px;line-height:16px;color:var(--muted)}
   <div class="top">
     <img src="favicon/favicon.png" alt="" width="72" height="72">
     <div class="who"><span class="name">Crayon</span><span class="role">Photos into hand-drawn crayon</span></div>
-    <a class="icon" href="https://github.com/aaapinen/crayon" aria-label="Crayon on GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M10 20.568c-3.429 1.157-6.286 0-8-3.568"/><path d="M10 22v-3.242c0-.598.184-1.118.48-1.588c.204-.322.064-.78-.303-.88C7.134 15.452 5 14.107 5 9.645c0-1.16.38-2.25 1.048-3.2c.166-.236.25-.354.27-.46c.02-.108-.015-.247-.085-.527c-.283-1.136-.264-2.343.16-3.43c0 0 .877-.287 2.874.96c.456.285.684.428.885.46s.469-.035 1.005-.169A9.5 9.5 0 0 1 13.5 3a9.6 9.6 0 0 1 2.343.28c.536.134.805.2 1.006.169c.2-.032.428-.175.884-.46c1.997-1.247 2.874-.96 2.874-.96c.424 1.087.443 2.294.16 3.43c-.07.28-.104.42-.084.526s.103.225.269.461c.668.95 1.048 2.04 1.048 3.2c0 4.462-2.134 5.807-5.177 6.643c-.367.101-.507.559-.303.88c.296.47.48.99.48 1.589V22"/></g></svg></a>
+    <a class="icon" href="https://github.com/aaapinen/crayon" aria-label="Crayon on GitHub"><svg class="gh" viewBox="0 0 1024 1024" fill="none" aria-hidden="true"><defs><mask id="gh-body"><path d="M-2048 -2048H3072V3072H-2048ZM350.08 997.76C375.68 1002.24 385.28 986.88 385.28 973.44C385.28 961.28 384.64 920.96 384.64 878.08L387.2 806.4C391.68 773.12 405.12 750.72 419.84 737.92C305.92 725.12 186.88 680.96 186.88 485.12C186.88 429.44 206.72 383.36 239.36 347.52C234.24 334.72 216.32 282.24 244.48 211.84C244.48 211.84 287.36 198.4 385.28 264.32C426.24 252.8 469.76 247.04 513.28 247.04C556.8 247.04 600.32 252.8 641.28 264.32C739.2 197.76 782.08 211.84 782.08 211.84C810.24 282.24 792.32 334.72 787.2 347.52C819.84 383.36 839.68 428.8 839.68 485.12C839.68 681.6 720 725.12 606.08 737.92C624.64 753.92 640.64 784.64 640.64 832.64C640.64 901.12 640 956.16 640 973.44C640 986.88 649.6 1002.88 675.2 997.76L675.2 1030L350.08 1030Z" fill="#fff" fill-rule="evenodd"/></mask><mask id="gh-tail"><path class="tail" d="M-2048 -2048H3072V3072H-2048ZM384.64 878.08C256 901.76 222.72 846.72 212.48 817.92C206.72 803.2 181.76 757.76 160 745.6C142.08 736 116.48 712.32 159.36 711.68C199.68 711.04 228.48 748.8 238.08 764.16C284.16 841.6 357.76 819.84 387.2 806.4Z" fill="#fff" fill-rule="evenodd"/></mask></defs><g mask="url(#gh-body)"><circle cx="512" cy="512" r="512" fill="currentColor" mask="url(#gh-tail)"/></g></svg></a>
   </div>
   <p class="intro">Photo in, hand-drawn wax crayon out. On a transparent background, so it drops onto any page, card or slide.</p>
 </header>
