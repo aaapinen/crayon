@@ -2,7 +2,7 @@
 
 Regenerate:
   python site/favicon/make-source.py          # writes src/diagonal.png in the current folder
-  crayon src/diagonal.png out --mode scene --name favicon --seed 7
+  crayon src/diagonal.png out --mode scene --name favicon --seed 7 --sparse 4
 then square-pad out/favicon.png and resize to 512, 180 and 32.
 """
 import numpy as np, cv2
@@ -15,6 +15,6 @@ idx=np.clip((d*len(cols)).astype(int),0,len(cols)-1)
 img=np.zeros((S,S,3),np.float32)
 for i,c in enumerate(bgr): img[idx==i]=c
 # fine diagonal ripples so strokes follow the diagonal
-rip=np.sin((xx+(S-yy))/14.0)*10
+rip=np.sin((xx+(S-yy))/14.0)*3
 img=np.clip(img+rip[...,None],0,255)
 cv2.imwrite('src/diagonal.png',img.astype(np.uint8))
