@@ -2,7 +2,7 @@
 
 Regenerate:
   python site/favicon/make-source.py          # writes src/diagonal.png in the current folder
-  crayon src/diagonal.png out --mode scene --name favicon --seed 7 --sparse 8
+  crayon src/diagonal.png out --mode scene --name favicon --seed 7 --sparse 7.5
 then square-pad out/favicon.png and resize to 512, 180 and 32.
 """
 import numpy as np, cv2
