@@ -27,6 +27,7 @@ uvx --from git+https://github.com/aaapinen/crayon crayon INPUT OUT_DIR --mode po
 - `--sparse LEVEL`: how much paper shows between strokes, 0 (full) to 4 (sparse), decimals ok (`1.5`). 5 to 8 also thin the detail strokes: use them for abstract or soft-gradient sources, where 4 still fills in. Defaults: postcards 1, portraits 0. Higher levels thin the block-in strokes most and keep detail, so landmarks stay legible.
 - `--sparse all`: renders levels 1 to 4 (`NAME-sparse1.png` ... `NAME-sparse4.png`) to compare and pick. Postcards look best at 1, sometimes 2: when unsure, render all and show them side by side.
 - `--length X`: stroke length multiplier, default 1 (the approved look). 2 to 4 gives long, loose lines; pair with a high `--sparse` so it doesn't fill in.
+- `--width X`: stroke width multiplier, default 1. 2 to 4 gives broad crayon; it draws fewer strokes so coverage stays about the same.
 - OUT_DIR must not be the input folder: a same-name output overwrites the photo and the next run paints a painting.
 - Source images on a canvas: export them with `export_image` (stay under the size limit, about 780px long edge is enough) and copy the saved blob into a source folder.
 
