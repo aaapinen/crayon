@@ -33,8 +33,7 @@ header{display:flex;flex-direction:column;gap:32px}
 @keyframes gh-tail{0%,100%{rotate:0deg}25%{rotate:14deg}55%{rotate:-12deg}80%{rotate:6deg}}
 @keyframes gh-idle{0%,35%,100%{rotate:0deg}9%{rotate:14deg}19%{rotate:-12deg}28%{rotate:6deg}}
 .intro{font-size:18px;line-height:28px;text-wrap:pretty}
-.postcards{--fade:24px;overflow:hidden;margin:-16px calc(-1*var(--fade)) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
-@media (min-width:720px){.postcards{--fade:64px}}
+.postcards{--fade:48px;overflow:hidden;margin-top:-16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
 .track{display:flex;width:max-content;animation:drift 70s linear infinite}
 .track ul{display:flex;gap:24px;padding-right:24px;list-style:none}
 .track figure{display:flex;flex-direction:column;gap:8px}
