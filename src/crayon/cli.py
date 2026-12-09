@@ -10,7 +10,7 @@ Hard rules (checked at the end, non-zero exit if broken):
   2. never too sparse at the edge: the fade band keeps most of the interior's coverage
   3. never a background: every pixel outside the drawing is fully transparent
 """
-import argparse, sys, numpy as np, cv2
+import argparse, os, sys, numpy as np, cv2
 
 
 def main(argv=None):
@@ -26,6 +26,7 @@ def main(argv=None):
     ap.add_argument('--width', type=float, default=1.0, help='stroke width multiplier, 1 is the approved look; 2-4 for broad crayon (draws fewer strokes, so coverage stays about the same)')
     ap.add_argument('--preview', action='store_true', help='also write NAME-preview.png on paper')
     a = ap.parse_args(argv)
+    os.makedirs(a.out, exist_ok=True)
     if a.sparse == 'all':   # render every level so you can see which works best
         import subprocess
         base = [sys.executable, '-m', 'crayon', a.input, a.out, '--mode', a.mode, '--seed', str(a.seed), '--rect', a.rect, '--size', str(a.size), '--length', str(a.length), '--width', str(a.width)] + (['--preview'] if a.preview else [])
