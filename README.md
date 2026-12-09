@@ -27,6 +27,7 @@ Writes `out/photo-crayon.png`, a transparent PNG at 1000px on the long edge.
 | `--mode scene` | The whole photo as a landscape postcard. Horizontal dashes for sky and water, an extra fine pass so landmarks stay readable. |
 | `--sparse 0-8` | How much paper shows between strokes. 0 is full coverage, 4 is mostly lines. 5 to 8 thin the detail strokes too, for abstract or soft sources. Decimals work (`1.5`). Defaults: scenes 1, portraits 0. |
 | `--sparse all` | Renders levels 1 to 4 (`NAME-sparse1.png` ... `NAME-sparse4.png`) so you can compare them and pick. |
+| `--length X` | Stroke length multiplier. 1 is the default look; 2 to 4 gives long, loose lines. |
 | `--name NAME` | Output file name. |
 | `--seed N` | Same seed, same drawing. Change it for a different hand. |
 | `--size PX` | Long edge of the output. Default 1000. |

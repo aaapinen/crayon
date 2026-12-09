@@ -22,11 +22,12 @@ def main(argv=None):
     ap.add_argument('--rect', help='portrait subject box as fractions x0,y0,x1,y1', default='0.15,0.1,0.92,1.0')
     ap.add_argument('--size', type=int, default=1000, help='output long edge')
     ap.add_argument('--sparse', default=None, help='level 0 (full) to 4 (sparse), 5-8 sparser still (detail thins too), decimals ok (1.5). "all" renders levels 1-4 side by side to compare. default: postcards 1, portraits 0')
+    ap.add_argument('--length', type=float, default=1.0, help='stroke length multiplier, 1 is the approved look; 2-4 for long, loose lines')
     ap.add_argument('--preview', action='store_true', help='also write NAME-preview.png on paper')
     a = ap.parse_args(argv)
     if a.sparse == 'all':   # render every level so you can see which works best
         import subprocess
-        base = [sys.executable, '-m', 'crayon', a.input, a.out, '--mode', a.mode, '--seed', str(a.seed), '--rect', a.rect, '--size', str(a.size)] + (['--preview'] if a.preview else [])
+        base = [sys.executable, '-m', 'crayon', a.input, a.out, '--mode', a.mode, '--seed', str(a.seed), '--rect', a.rect, '--size', str(a.size), '--length', str(a.length)] + (['--preview'] if a.preview else [])
         nm = a.name or a.input.rsplit('/', 1)[-1].rsplit('.', 1)[0] + '-crayon'
         procs = [subprocess.Popen(base + ['--name', f'{nm}-sparse{lv}', '--sparse', str(lv)]) for lv in (1, 2, 3, 4)]
         return max(p.wait() for p in procs)
@@ -151,7 +152,7 @@ def main(argv=None):
             if where == 'fine' and (a.mode != 'scene' or det[y, x] < 0.3): continue
             if rng.random() > p**EDGE_EXP: continue
             if a.sparse > 0 and rng.random() > KEEP[pi]: continue   # level 0 draws exactly the original
-            stroke(x, y, direction(x, y), L*rng.uniform(0.75, 1.2)*(0.85+0.15*p), W*THIN*rng.uniform(0.85, 1.1),
+            stroke(x, y, direction(x, y), L*a.length*rng.uniform(0.75, 1.2)*(0.85+0.15*p), W*THIN*rng.uniform(0.85, 1.1),
                    pick(ref[y, x]+rng.normal(0, 8, 3)), alpha*(0.9+0.1*p))
 
     res = np.clip(canvas + cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 1.0)[..., None]*4*cov[..., None], 0, 255)   # tooth only in the wax
