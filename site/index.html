@@ -36,8 +36,8 @@ header{display:flex;flex-direction:column;gap:32px}
 .postcards{overflow:hidden;margin:-16px -24px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 .track{display:flex;width:max-content;animation:drift 70s linear infinite}
 .track ul{display:flex;gap:24px;padding-right:24px;list-style:none}
-.track figure{width:168px;display:flex;flex-direction:column;gap:8px}
-.track img{width:168px;height:119px;object-fit:contain;display:block}
+.track figure{display:flex;flex-direction:column;gap:8px}
+.track img{width:auto;height:112px;display:block}
 figcaption{font-size:12px;line-height:16px;color:var(--muted)}
 @keyframes drift{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
