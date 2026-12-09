@@ -7,7 +7,7 @@ then square-pad out/favicon.png and resize to 512, 180 and 32.
 """
 import numpy as np, cv2
 S=1000
-cols=['#5DDCAD','#209DAF','#E5262E','#FF23F4']   # Silt green, Silt blue, a crayon red, Silt magenta
+cols=['#5DDCAD','#209DAF','#F8D348','#FF23F4']   # Silt green, Silt blue, Silt yellow, Silt magenta
 bgr=np.array([[int(c[5:7],16),int(c[3:5],16),int(c[1:3],16)] for c in cols],np.float32)
 yy,xx=np.mgrid[0:S,0:S].astype(np.float32)
 d=(xx+(S-yy))/(2*S)
