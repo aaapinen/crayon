@@ -1,7 +1,7 @@
 """crayon: turns a photo into a hand-drawn wax-crayon picture.
 
 Usage:
-  crayon INPUT OUT_DIR --mode portrait|scene [--name NAME] [--seed N] [--sparse 0-4|all] [--rect x0,y0,x1,y1]
+  crayon INPUT OUT_DIR --mode portrait|scene [--name NAME] [--seed N] [--sparse 0-8|all] [--rect x0,y0,x1,y1]
 
 Writes NAME.png: the crayon only, on a transparent background (never paper, never the photo).
 --preview also writes NAME-preview.png on paper, for looking at it. Prints QA.
@@ -21,7 +21,7 @@ def main(argv=None):
     ap.add_argument('--name'); ap.add_argument('--seed', type=int, default=100)
     ap.add_argument('--rect', help='portrait subject box as fractions x0,y0,x1,y1', default='0.15,0.1,0.92,1.0')
     ap.add_argument('--size', type=int, default=1000, help='output long edge')
-    ap.add_argument('--sparse', default=None, help='level 0 (full) to 4 (sparsest), decimals ok (1.5). "all" renders levels 1-4 side by side to compare. default: postcards 1, portraits 0')
+    ap.add_argument('--sparse', default=None, help='level 0 (full) to 4 (sparse), 5-8 sparser still (detail thins too), decimals ok (1.5). "all" renders levels 1-4 side by side to compare. default: postcards 1, portraits 0')
     ap.add_argument('--preview', action='store_true', help='also write NAME-preview.png on paper')
     a = ap.parse_args(argv)
     if a.sparse == 'all':   # render every level so you can see which works best
@@ -32,7 +32,7 @@ def main(argv=None):
         return max(p.wait() for p in procs)
     SPARSE_DEFAULT = {'portrait': 0, 'scene': 1}   # postcards: level 1 ; portraits keep the approved look
     level = float(a.sparse) if a.sparse is not None else SPARSE_DEFAULT[a.mode]
-    if not 0 <= level <= 4: sys.exit('--sparse must be 0 to 4, or all')
+    if not 0 <= level <= 8: sys.exit('--sparse must be 0 to 8, or all')
     a.sparse = level / 4
     name = a.name or a.input.rsplit('/', 1)[-1].rsplit('.', 1)[0] + '-crayon'
     rng = np.random.default_rng(a.seed)
@@ -137,8 +137,9 @@ def main(argv=None):
         snap = np.round(ang/(np.pi/2))*(np.pi/2)
         return ang*FLOW + snap*(1-FLOW) + rng.normal(0, 0.12)
 
-    KEEP = {0: 1-0.75*a.sparse, 1: 1-0.6*a.sparse, 2: 1-0.2*a.sparse, 3: 1-0.2*a.sparse}   # block-in thins most, detail stays
-    THIN = 1-0.3*a.sparse
+    s1, ex = min(a.sparse, 1), max(0, a.sparse-1)   # levels 0-4 unchanged; 5-8 (ex > 0) also thin detail, for abstract sources
+    KEEP = {0: (1-0.75*s1)*(1-ex), 1: (1-0.6*s1)*(1-0.75*ex), 2: (1-0.2*s1)*(1-0.85*ex), 3: (1-0.2*s1)*(1-0.85*ex)}   # block-in thins most, detail stays
+    THIN = 1-0.3*s1
     for pi, (L, W, step, alpha, where) in enumerate(PASSES):
         pts = [(x, y) for y in range(0, h, step) for x in range(0, w, step)]
         rng.shuffle(pts)

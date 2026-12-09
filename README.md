@@ -25,7 +25,7 @@ Writes `out/photo-crayon.png`, a transparent PNG at 1000px on the long edge.
 |---|---|
 | `--mode portrait` | Cuts out the person, square crop, upright strokes on skin. If the cutout misses the person, set the subject box with `--rect x0,y0,x1,y1` (fractions of the photo). |
 | `--mode scene` | The whole photo as a landscape postcard. Horizontal dashes for sky and water, an extra fine pass so landmarks stay readable. |
-| `--sparse 0-4` | How much paper shows between strokes. 0 is full coverage, 4 is mostly lines. Decimals work (`1.5`). Defaults: scenes 1, portraits 0. |
+| `--sparse 0-8` | How much paper shows between strokes. 0 is full coverage, 4 is mostly lines. 5 to 8 thin the detail strokes too, for abstract or soft sources. Decimals work (`1.5`). Defaults: scenes 1, portraits 0. |
 | `--sparse all` | Renders levels 1 to 4 (`NAME-sparse1.png` ... `NAME-sparse4.png`) so you can compare them and pick. |
 | `--name NAME` | Output file name. |
 | `--seed N` | Same seed, same drawing. Change it for a different hand. |

@@ -18,13 +18,13 @@ Renders a photo as wax crayon, on transparency so it drops onto any surface: str
 ## Run
 
 ```bash
-uvx --from git+https://github.com/aaapinen/crayon crayon INPUT OUT_DIR --mode portrait|scene [--name NAME] [--seed N] [--sparse 0-4|all]
+uvx --from git+https://github.com/aaapinen/crayon crayon INPUT OUT_DIR --mode portrait|scene [--name NAME] [--seed N] [--sparse 0-8|all]
 ```
 
 - `--mode portrait`: cuts out the person (largest shape only, soft edge, not eroded), square crop, upright strokes on flat skin, few detail strokes so it reads human. This is the approved portrait recipe. Override the subject box with `--rect x0,y0,x1,y1` (fractions) if the cutout misses the person.
 - `--mode scene`: whole photo, landscape crop, horizontal dashes for sky and water, an extra fine pass so landmarks stay legible.
 - Writes `NAME.png`, transparent. `--preview` also writes `NAME-preview.png` on paper, only for looking at it; never ship the preview. Transparency comes from real wax coverage, so white clouds and pale skies stay solid.
-- `--sparse LEVEL`: how much paper shows between strokes, 0 (full) to 4 (sparsest), decimals ok (`1.5`). Defaults: postcards 1, portraits 0. Higher levels thin the block-in strokes most and keep detail, so landmarks stay legible.
+- `--sparse LEVEL`: how much paper shows between strokes, 0 (full) to 4 (sparse), decimals ok (`1.5`). 5 to 8 also thin the detail strokes: use them for abstract or soft-gradient sources, where 4 still fills in. Defaults: postcards 1, portraits 0. Higher levels thin the block-in strokes most and keep detail, so landmarks stay legible.
 - `--sparse all`: renders levels 1 to 4 (`NAME-sparse1.png` ... `NAME-sparse4.png`) to compare and pick. Postcards look best at 1, sometimes 2: when unsure, render all and show them side by side.
 - OUT_DIR must not be the input folder: a same-name output overwrites the photo and the next run paints a painting.
 - Source images on a canvas: export them with `export_image` (stay under the size limit, about 780px long edge is enough) and copy the saved blob into a source folder.
